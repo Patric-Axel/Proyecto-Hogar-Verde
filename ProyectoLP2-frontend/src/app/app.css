@@ -1,0 +1,1 @@
+main{animation:appear .2s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(4px)}}

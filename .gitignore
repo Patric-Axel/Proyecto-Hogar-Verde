@@ -1,0 +1,33 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Java / Maven
+**/target/
+*.class
+
+# Gradle
+**/.gradle/
+**/build/
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Variables de entorno
+.env
+.env.*
+!.env.example

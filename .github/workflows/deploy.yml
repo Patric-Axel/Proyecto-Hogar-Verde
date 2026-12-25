@@ -38,6 +38,6 @@ jobs:
       - name: Desplegar Frontend (ProyectoLP2-frontend)
         run: |
           cd ProyectoLP2-frontend
-          vercel --prod --yes
+          vercel --prod --yes --name hogar-verde-frontend
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

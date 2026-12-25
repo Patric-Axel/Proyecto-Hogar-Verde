@@ -45,7 +45,13 @@ public class PedidoApiService {
     public PedidoResponse crear(String correo, PedidoCreateRequest request) {
         Usuario usuario = usuario(correo);
         Map<Integer, Integer> cantidades = new LinkedHashMap<>();
-        request.items().forEach(item -> cantidades.merge(item.productoId(), item.cantidad(), Integer::sum));
+        request.items().forEach(item -> {
+            try {
+                cantidades.merge(item.productoId(), item.cantidad(), Math::addExact);
+            } catch (ArithmeticException ex) {
+                throw new BusinessException("La cantidad solicitada supera el máximo permitido para un producto.");
+            }
+        });
 
         Map<Integer, Producto> productosPedido = new LinkedHashMap<>();
         cantidades.keySet().stream().sorted().forEach(productoId -> {

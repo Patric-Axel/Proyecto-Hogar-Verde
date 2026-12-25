@@ -28,7 +28,10 @@ class ProyectoLp2PlantasApplicationTests {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.info.title").value("API Venta de Plantas"));
 		mvc.perform(get("/api/v1/productos")).andExpect(status().isOk());
+		mvc.perform(get("/api/v1/catalogos/categorias")).andExpect(status().isOk());
+		mvc.perform(get("/api/v1/catalogos/roles")).andExpect(status().isUnauthorized());
 		mvc.perform(get("/api/v1/usuarios")).andExpect(status().isUnauthorized());
+		mvc.perform(get("/api/v1/reportes/ventas/pdf")).andExpect(status().isUnauthorized());
 	}
 
 }

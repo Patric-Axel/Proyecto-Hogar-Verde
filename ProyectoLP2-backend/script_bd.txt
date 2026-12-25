@@ -1,4 +1,3 @@
-DROP DATABASE IF EXISTS bd_venta_plantas;
 CREATE DATABASE bd_venta_plantas;
 USE bd_venta_plantas;
 

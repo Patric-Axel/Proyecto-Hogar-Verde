@@ -19,7 +19,7 @@ jobs:
       - name: Desplegar Backend (ProyectoLP2-backend)
         run: |
           cd ProyectoLP2-backend
-          railway up --detach -m "Despliegue automático desde GitHub Actions"
+          railway up --detach --service d1621941-7f74-47f6-a3db-2cd7f44d7d9e -m "Despliegue automático desde GitHub Actions"
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 

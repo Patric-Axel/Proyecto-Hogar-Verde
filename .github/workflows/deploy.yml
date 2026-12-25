@@ -16,16 +16,12 @@ jobs:
         run: |
           npm install -g @railway/cli
 
-      - name: Autenticar en Railway
-        run: |
-          railway login
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-
       - name: Desplegar Backend (ProyectoLP2-backend)
         run: |
           cd ProyectoLP2-backend
           railway up --detach -m "Despliegue automático desde GitHub Actions"
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
   deploy-frontend:
     name: Desplegar Frontend en Vercel
@@ -39,13 +35,9 @@ jobs:
         run: |
           npm install -g vercel@latest
 
-      - name: Autenticar en Vercel
-        run: |
-          vercel login
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
       - name: Desplegar Frontend (ProyectoLP2-frontend)
         run: |
           cd ProyectoLP2-frontend
           vercel --prod --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

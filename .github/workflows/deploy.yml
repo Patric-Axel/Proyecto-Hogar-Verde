@@ -1,0 +1,51 @@
+name: Despliegue Hogar Verde — Backend primero, luego Frontend
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-backend:
+    name: Desplegar Backend en Railway
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Instalar Railway CLI
+        run: |
+          npm install -g @railway/cli
+
+      - name: Autenticar en Railway
+        run: |
+          railway login
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+      - name: Desplegar Backend (ProyectoLP2-backend)
+        run: |
+          cd ProyectoLP2-backend
+          railway up --detach -m "Despliegue automático desde GitHub Actions"
+
+  deploy-frontend:
+    name: Desplegar Frontend en Vercel
+    needs: deploy-backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Instalar Vercel CLI
+        run: |
+          npm install -g vercel@latest
+
+      - name: Autenticar en Vercel
+        run: |
+          vercel login
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Desplegar Frontend (ProyectoLP2-frontend)
+        run: |
+          cd ProyectoLP2-frontend
+          vercel --prod --yes
